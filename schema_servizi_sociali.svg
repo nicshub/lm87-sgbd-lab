@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="670" viewBox="0 0 1100 670" role="img" aria-labelledby="title desc">
+  <title id="title">Schema relazionale del database dei servizi sociali</title>
+  <desc id="desc">Relazioni tra le tabelle Operatori, Utenti, Servizi e Prestazioni.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#546e7a"/>
+    </marker>
+    <style>
+      .box { fill:#fff; stroke:#263238; stroke-width:2; }
+      .header { fill:#e97919; }
+      .stripe { fill:#f7f7f5; }
+      .title { fill:#fff; font:bold 22px sans-serif; }
+      .text { fill:#263238; font:18px monospace; }
+      .pk { font-weight:bold; fill:#bf360c; }
+      .fk { font-weight:bold; fill:#1565c0; }
+      .edge { stroke:#546e7a; stroke-width:3; fill:none; marker-end:url(#arrow); }
+      .label { fill:#37474f; font:16px sans-serif; font-weight:bold; }
+      .card { fill:#37474f; font:16px sans-serif; }
+    </style>
+  </defs>
+
+  <rect width="1100" height="670" rx="18" fill="#fafaf8"/>
+
+  <rect x="45" y="35" width="345" height="210" rx="8" class="box"/>
+  <rect x="45" y="35" width="345" height="48" rx="8" class="header"/>
+  <text x="217.5" y="67" text-anchor="middle" class="title">Operatori</text>
+  <rect x="46" y="83" width="343" height="32" class="stripe"/>
+  <text x="62" y="105" class="text pk">IdOperatore  PK</text>
+  <text x="62" y="139" class="text">Nome, Cognome</text>
+  <text x="62" y="174" class="text">Ruolo, Sede</text>
+
+  <rect x="710" y="35" width="345" height="210" rx="8" class="box"/>
+  <rect x="710" y="35" width="345" height="48" rx="8" class="header"/>
+  <text x="882.5" y="67" text-anchor="middle" class="title">Utenti</text>
+  <rect x="711" y="83" width="343" height="32" class="stripe"/>
+  <text x="727" y="105" class="text pk">IdUtente  PK</text>
+  <text x="727" y="139" class="text">Nome, Cognome, Sesso</text>
+  <text x="727" y="174" class="text">AnnoNascita, Comune</text>
+  <text x="727" y="209" class="text">ISEE, NumComponenti</text>
+  <text x="727" y="234" class="text fk">IdOperatore  FK</text>
+
+  <rect x="45" y="425" width="345" height="170" rx="8" class="box"/>
+  <rect x="45" y="425" width="345" height="48" rx="8" class="header"/>
+  <text x="217.5" y="457" text-anchor="middle" class="title">Servizi</text>
+  <rect x="46" y="473" width="343" height="32" class="stripe"/>
+  <text x="62" y="495" class="text pk">CodServizio  PK</text>
+  <text x="62" y="531" class="text">Descrizione, Area</text>
+
+  <rect x="710" y="365" width="345" height="260" rx="8" class="box"/>
+  <rect x="710" y="365" width="345" height="48" rx="8" class="header"/>
+  <text x="882.5" y="397" text-anchor="middle" class="title">Prestazioni</text>
+  <rect x="711" y="413" width="343" height="32" class="stripe"/>
+  <text x="727" y="435" class="text pk">IdPrest  PK</text>
+  <text x="727" y="474" class="text fk">IdUtente  FK</text>
+  <text x="727" y="509" class="text fk">CodServizio  FK</text>
+  <text x="727" y="544" class="text fk">IdOperatore  FK</text>
+  <text x="727" y="579" class="text">Data, Ore, Importo</text>
+
+  <path d="M 390 135 H 710" class="edge"/>
+  <text x="550" y="120" text-anchor="middle" class="label">segue</text>
+  <text x="410" y="128" class="card">1</text>
+  <text x="684" y="128" class="card">N</text>
+
+  <path d="M 300 245 V 310 Q 300 330 320 330 H 650 Q 670 330 670 350 V 495 H 710" class="edge"/>
+  <text x="500" y="317" text-anchor="middle" class="label">eroga</text>
+  <text x="307" y="276" class="card">1</text>
+  <text x="684" y="485" class="card">N</text>
+
+  <path d="M 882 245 V 365" class="edge"/>
+  <text x="900" y="308" class="label">riceve</text>
+  <text x="865" y="281" class="card">1</text>
+  <text x="865" y="350" class="card">N</text>
+
+  <path d="M 390 510 H 710" class="edge"/>
+  <text x="550" y="495" text-anchor="middle" class="label">riguarda</text>
+  <text x="410" y="503" class="card">1</text>
+  <text x="684" y="503" class="card">N</text>
+</svg>
